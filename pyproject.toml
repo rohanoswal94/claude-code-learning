@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-api-learning"
+version = "0.1.0"
+description = "Learning project demonstrating Claude API capabilities through practical examples"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    {name = "Claude Code Learning", email = "learning@example.com"}
+]
+dependencies = [
+    "anthropic>=0.40.0",
+    "typer>=0.12.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.7.0",
+    "pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[project.scripts]
+claude-learn = "cli:app"
+
+[tool.setuptools]
+py-modules = ["cli"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["examples*", "tools*"]
